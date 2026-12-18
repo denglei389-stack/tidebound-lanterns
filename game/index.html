@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Lanterns — a card duel on three causeways</title>
+<meta name="description" content="An original card game: summon lantern creatures to three causeways, outplay the rival keeper, and sink their lantern beneath the tide.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="tide-canvas" aria-hidden="true"></canvas>
+
+<main id="app">
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-lanterns" aria-hidden="true">
+      <span class="float-lantern l1"></span><span class="float-lantern l2"></span>
+      <span class="float-lantern l3"></span><span class="float-lantern l4"></span>
+      <span class="float-lantern l5"></span>
+    </div>
+    <p class="eyebrow">A card duel on three causeways</p>
+    <h1>Tidebound<br><span>Lanterns</span></h1>
+    <p class="tagline">Summon creatures of Tide, Ember, Thorn and Star. Hold the
+      causeways, break the rival keeper's guard, and sink their lantern
+      beneath the night tide — before yours goes dark.</p>
+
+    <div class="rival-picker" role="radiogroup" aria-label="Choose your rival">
+      <button class="rival-card" data-rival="0" role="radio" aria-checked="false">
+        <strong>Pell, the Apprentice</strong>
+        <small>Keeper of the First Lamp · 24 HP</small>
+        <em>“I only just learned to trim a wick. Be gentle?”</em>
+        <span class="rival-tag">Gentle</span>
+      </button>
+      <button class="rival-card selected" data-rival="1" role="radio" aria-checked="true">
+        <strong>Maren Voss</strong>
+        <small>Warden of the Causeways · 30 HP</small>
+        <em>“Three causeways, one tide. Show me your light.”</em>
+        <span class="rival-tag">A fair duel</span>
+      </button>
+      <button class="rival-card" data-rival="2" role="radio" aria-checked="false">
+        <strong>The Tempest Keeper</strong>
+        <small>Voice of the Drowned Bell · 36 HP</small>
+        <em>“When my bell tolls, even the stars hold still.”</em>
+        <span class="rival-tag">Fierce</span>
+      </button>
+    </div>
+
+    <button id="start-btn" class="primary-btn">Light your lantern — duel</button>
+    <button id="how-btn" class="ghost-btn">How to play</button>
+    <p class="keys-hint">Mouse or keys: <kbd>1</kbd>–<kbd>7</kbd> pick a card ·
+      <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> choose a causeway ·
+      <kbd>Enter</kbd> end turn · <kbd>H</kbd> help · <kbd>M</kbd> mute</p>
+  </section>
+
+  <!-- Duel table -->
+  <section id="game-screen" class="screen hidden">
+    <header id="foe-bar" class="hero-bar foe"></header>
+
+    <div id="table">
+      <div id="foe-board" class="board-row foe"></div>
+      <div id="causeway-labels" aria-hidden="true">
+        <span>Causeway I</span><span>Causeway II</span><span>Causeway III</span>
+      </div>
+      <div id="player-board" class="board-row player"></div>
+    </div>
+
+    <div id="mid-bar">
+      <div id="turn-banner" role="status"></div>
+      <div id="hint" role="status" aria-live="polite"></div>
+      <button id="end-turn-btn" class="primary-btn small">End turn ⏎</button>
+    </div>
+
+    <footer id="player-zone">
+      <div id="player-bar" class="hero-bar player"></div>
+      <div id="hand" aria-label="Your hand"></div>
+      <div id="side-panel">
+        <div id="inspect"></div>
+        <div id="log" aria-label="Duel log"></div>
+        <div id="toolbar">
+          <button id="help-btn" class="ghost-btn small">Help (H)</button>
+          <button id="mute-btn" class="ghost-btn small">Sound (M)</button>
+          <button id="concede-btn" class="ghost-btn small danger">Concede</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-card"></div>
+  </section>
+</main>
+
+<div id="help-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="help-card">
+    <h2 id="help-title">How to play Tidebound Lanterns</h2>
+    <ol>
+      <li><strong>Goal.</strong> Reduce the rival keeper's lantern to 0 HP. Yours starts at 30.</li>
+      <li><strong>Energy.</strong> Each turn your energy refills and grows (3, 4, 5… up to 8). Cards cost the number in their top-left gem.</li>
+      <li><strong>Summon.</strong> Click a creature in hand, then click one of your three causeways. One creature per causeway. New arrivals wait a turn unless they have <em>Swift</em>.</li>
+      <li><strong>Attack.</strong> Click a glowing creature, then its target. A creature strikes the enemy opposite it, or the enemy lantern if that causeway is empty. Creatures damage each other back.</li>
+      <li><strong>Guard.</strong> While an enemy Guard stands, your creatures must attack Guards before the lantern.</li>
+      <li><strong>Keywords.</strong> <em>Venom</em> poisons, <em>Drain</em> heals your lantern, <em>Ward</em> blocks one blow per turn, <em>Blast</em> bursts on arrival, <em>Frozen</em> creatures skip a turn.</li>
+      <li><strong>Spells</strong> are cast from hand; some ask you to click a target. Shield soaks lantern damage before HP.</li>
+      <li><strong>Deck.</strong> You draw one card a turn. An empty deck bites back with growing fatigue — finish the duel!</li>
+    </ol>
+    <button id="help-close" class="primary-btn small">Back to the tide</button>
+  </div>
+</div>
+
+<p id="sr-status" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
